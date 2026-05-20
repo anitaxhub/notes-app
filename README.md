@@ -66,7 +66,7 @@ NotesApp/
 ##  How to Run
 
 ```bash
-git clone https://github.com/YourUsername/notes-app.git
+git clone https://github.com/anitaxhub/notes-app.git
 ```
 Open `index.html` in browser — start adding notes! 
 
