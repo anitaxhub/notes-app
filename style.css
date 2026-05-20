@@ -1,0 +1,364 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f5f6fa;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.header-left h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2d3436;
+}
+
+.note-count {
+  font-size: 0.78rem;
+  color: #888;
+  font-weight: 600;
+}
+
+/* Add Note Button */
+.add-btn {
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  background: #5a4bd1;
+  transform: translateY(-1px);
+}
+
+/* ===== SEARCH BAR ===== */
+.search-container {
+  max-width: 500px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 0.75rem 1.2rem;
+  border: 2px solid #e8e8e8;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  background: white;
+  outline: none;
+  transition: border 0.2s ease;
+  color: #333;
+}
+
+.search-container input:focus {
+  border-color: #6c5ce7;
+}
+
+/* ===== NOTES GRID ===== */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+  padding: 1.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ===== SINGLE NOTE CARD ===== */
+.note-card {
+  border-radius: 14px;
+  padding: 1.2rem;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.note-card-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #2d3436;
+  margin-bottom: 0.5rem;
+  word-break: break-word;
+}
+
+.note-card-content {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.6;
+  flex: 1;
+  word-break: break-word;
+
+  /* Show max 4 lines then cut */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Date shown at bottom of card */
+.note-card-date {
+  font-size: 0.72rem;
+  color: #999;
+  margin-top: 0.8rem;
+}
+
+/* Edit & Delete buttons on card */
+.note-card-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.edit-btn, .delete-btn {
+  flex: 1;
+  padding: 0.45rem;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  background: rgba(108, 92, 231, 0.12);
+  color: #6c5ce7;
+}
+
+.edit-btn:hover {
+  background: #6c5ce7;
+  color: white;
+}
+
+.delete-btn {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+.delete-btn:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  display: none; /* shown by JS when no notes */
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 0.4rem;
+}
+
+.empty-state p {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+/* ===== MODAL OVERLAY ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+
+  /* Hidden by default */
+  display: none;
+}
+
+/* ===== MODAL BOX ===== */
+.modal-box {
+  background: white;
+  border-radius: 18px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #2d3436;
+}
+
+.close-btn {
+  background: #f5f5f5;
+  border: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #555;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* ===== FORM INSIDE MODAL ===== */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid #e8e8e8;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  color: #333;
+  outline: none;
+  transition: border 0.2s ease;
+  resize: none;
+  background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #6c5ce7;
+  background: white;
+}
+
+/* ===== COLOR PICKER ===== */
+.color-options {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.color-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-block;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.color-dot:hover {
+  transform: scale(1.15);
+}
+
+/* Selected color dot gets a dark border */
+.color-dot.selected {
+  border-color: #2d3436;
+  transform: scale(1.2);
+}
+
+/* ===== SAVE BUTTON ===== */
+.save-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.save-btn:hover {
+  background: #5a4bd1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .header {
+    padding: 1rem 1.2rem;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr 1fr;
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+
+  .modal-box {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}

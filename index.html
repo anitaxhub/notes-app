@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===== TOP HEADER ===== -->
+  <div class="header">
+    <div class="header-left">
+      <h1> My Notes</h1>
+      <span class="note-count" id="noteCount">0 notes</span>
+    </div>
+    <button class="add-btn" onclick="openModal()">+ Add Note</button>
+  </div>
+
+  <!-- ===== SEARCH BAR ===== -->
+  <div class="search-container">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder=" Search notes..."
+      oninput="searchNotes()"
+    />
+  </div>
+
+  <!-- ===== NOTES GRID ===== -->
+  <div class="notes-grid" id="notesGrid">
+    <!-- Notes render here by JS -->
+  </div>
+
+  <!-- ===== EMPTY STATE (when no notes) ===== -->
+  <div class="empty-state" id="emptyState">
+    <h3>No notes yet!</h3>
+    <p>Click "+ Add Note" to create your first note.</p>
+  </div>
+
+  <!-- ===== MODAL — Add / Edit Note ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Note</h2>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <!-- Note Title Input -->
+      <div class="form-group">
+        <label>Title</label>
+        <input
+          type="text"
+          id="noteTitle"
+          placeholder="Enter note title..."
+          maxlength="50"
+        />
+      </div>
+
+      <!-- Note Content Textarea -->
+      <div class="form-group">
+        <label>Note</label>
+        <textarea
+          id="noteContent"
+          placeholder="Write your note here..."
+          rows="5"
+        ></textarea>
+      </div>
+
+      <!-- Color Picker -->
+      <div class="form-group">
+        <label>Color</label>
+        <div class="color-options">
+          <span class="color-dot" style="background:#fff9c4" onclick="selectColor('#fff9c4', this)"></span>
+          <span class="color-dot" style="background:#ffd6d6" onclick="selectColor('#ffd6d6', this)"></span>
+          <span class="color-dot" style="background:#d6f0ff" onclick="selectColor('#d6f0ff', this)"></span>
+          <span class="color-dot" style="background:#d6ffd6" onclick="selectColor('#d6ffd6', this)"></span>
+          <span class="color-dot" style="background:#e8d6ff" onclick="selectColor('#e8d6ff', this)"></span>
+          <span class="color-dot" style="background:#ffe8d6" onclick="selectColor('#ffe8d6', this)"></span>
+        </div>
+      </div>
+
+      <!-- Save Button -->
+      <button class="save-btn" onclick="saveNote()">Save Note</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
